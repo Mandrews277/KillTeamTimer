@@ -31,7 +31,6 @@ import com.killteamtimer.rules.RulesData
 import com.killteamtimer.stats.GameRecord
 import com.killteamtimer.stats.RecordedPlayer
 import com.killteamtimer.ui.components.ColorDot
-import com.killteamtimer.ui.components.formatTime
 import com.killteamtimer.ui.rules.TeamPicker
 import java.util.UUID
 
@@ -113,11 +112,6 @@ fun RecordResultCard(
             ) {
                 Text(if (chosen == null) "Pick a winner to save" else "Save result")
             }
-            Text(
-                "Times: " + game.players.joinToString(" · ") { "${it.name} ${formatTime(it.accumulatedMs)}" },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.secondary,
-            )
         }
     }
 

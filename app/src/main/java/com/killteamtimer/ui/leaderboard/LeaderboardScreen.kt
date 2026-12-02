@@ -127,7 +127,7 @@ private fun StatsTable(headers: List<String>, rows: List<List<String>>) {
 private fun TableRow(cells: List<String>, bold: Boolean) {
     Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         cells.forEachIndexed { i, cell ->
-            val weight = if (i == 0) Modifier.weight(1f) else Modifier.width(72.dp)
+            val weight = if (i == 0) Modifier.weight(1f) else Modifier.padding(start = 12.dp).width(72.dp)
             Text(
                 cell,
                 weight,
