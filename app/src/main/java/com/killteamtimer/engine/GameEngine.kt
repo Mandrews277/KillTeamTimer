@@ -27,6 +27,11 @@ sealed interface GameAction {
     @SerialName("voteResume")
     data class VoteResume(override val by: Int) : GameAction
 
+    /** [by] is playing [teamId]. Allowed in any phase, so a team can still be set on the end screen. */
+    @Serializable
+    @SerialName("team")
+    data class SetTeam(override val by: Int, val teamId: String) : GameAction
+
     @Serializable
     @SerialName("end")
     data class End(override val by: Int) : GameAction
@@ -45,6 +50,8 @@ object GameEngine {
             is GameAction.PassTo -> pass(state, action, now)
             is GameAction.VotePause -> votePause(state, action.by, now)
             is GameAction.VoteResume -> voteResume(state, action.by, now)
+            is GameAction.SetTeam ->
+                if (state.teams[action.by] == action.teamId) state else state.copy(teams = state.teams + (action.by to action.teamId))
             is GameAction.End -> end(state, now)
         }
     }

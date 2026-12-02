@@ -55,6 +55,8 @@ data class GameState(
     /** playerId -> time the vote was cast. */
     val pauseVotes: Map<Int, Long> = emptyMap(),
     val resumeVotes: Map<Int, Long> = emptyMap(),
+    /** playerId -> kill team id, as each player chose it on their own phone. */
+    val teams: Map<Int, String> = emptyMap(),
 ) {
     fun player(id: Int): Player? = players.firstOrNull { it.id == id }
 

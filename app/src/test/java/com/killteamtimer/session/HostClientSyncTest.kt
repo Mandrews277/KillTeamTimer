@@ -114,6 +114,18 @@ class HostClientSyncTest {
     }
 
     @Test
+    fun teamChoicesReachHostAndEveryone() = runTest {
+        val (_, host, clients) = setup()
+        host.startGame(GameConfig())
+        host.send(GameAction.SetTeam(0, "kommandos"))
+        clients[1].send(GameAction.SetTeam(2, "pathfinders"))
+        clients[1].send(GameAction.SetTeam(3, "legionaries")) // not its own player: ignored
+        val expected = mapOf(0 to "kommandos", 2 to "pathfinders")
+        assertEquals(expected, host.game.value!!.teams)
+        clients.forEach { assertEquals(expected, it.game.value!!.teams) }
+    }
+
+    @Test
     fun onlyHostCanEndGame() = runTest {
         val (_, host, clients) = setup()
         host.startGame(GameConfig())

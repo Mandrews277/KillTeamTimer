@@ -130,6 +130,17 @@ class GameEngineTest {
     }
 
     @Test
+    fun teamsCanBeSetInAnyPhase() {
+        val s = game().apply(GameAction.SetTeam(1, "kommandos"), 0)
+            .apply(Start(0), 0)
+            .apply(GameAction.SetTeam(1, "pathfinders"), 10)
+            .apply(End(0), 20)
+            .apply(GameAction.SetTeam(2, "legionaries"), 30)
+        assertEquals(mapOf(1 to "pathfinders", 2 to "legionaries"), s.teams)
+        assertSame(s, s.apply(GameAction.SetTeam(2, "legionaries"), 40))
+    }
+
+    @Test
     fun unknownPlayerIgnored() {
         val s = game()
         assertSame(s, s.apply(Start(42), 0))

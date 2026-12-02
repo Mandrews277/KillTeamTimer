@@ -89,6 +89,8 @@ fun RemoteGameScreen(
     onTeamChange: (String) -> Unit,
     header: (@Composable () -> Unit)? = null,
     onCoverCheck: () -> Unit = {},
+    /** Host only: the form for saving the finished game to the leaderboard. */
+    record: (@Composable (GameState) -> Unit)? = null,
 ) {
     KeepScreenOn()
     val game by controller.game.collectAsState()
@@ -97,9 +99,10 @@ fun RemoteGameScreen(
     var confirmLeave by remember { mutableStateOf(false) }
     BackHandler { confirmLeave = true }
     VibrateWhenPassedTo(state, myId)
+    ShareMyTeam(controller, state, myId, teamId, status)
 
     if (state.phase == Phase.ENDED) {
-        EndSummary(state, onDone = onExit)
+        EndSummary(state, onDone = onExit, record = record?.let { { it(state) } })
         return
     }
     val canPass = state.activePlayerId == myId && state.phase == Phase.RUNNING
@@ -328,6 +331,20 @@ private fun PlayerGrid(
 }
 
 /** Buzzes when the clock arrives at this player. */
+/**
+ * Tells the host which team this player picked, so the host's leaderboard form is filled in.
+ * Resent after a reconnect, and whenever the host's copy differs from ours.
+ */
+@Composable
+private fun ShareMyTeam(controller: GameController, state: GameState, myId: Int, teamId: String?, status: ClientStatus?) {
+    val hostHas = state.teams[myId]
+    LaunchedEffect(teamId, hostHas, status) {
+        if (teamId != null && teamId != hostHas && status != ClientStatus.HostLost) {
+            controller.send(GameAction.SetTeam(myId, teamId))
+        }
+    }
+}
+
 @Composable
 private fun VibrateWhenPassedTo(state: GameState, myId: Int) {
     val context = LocalContext.current
