@@ -9,9 +9,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
@@ -76,12 +79,20 @@ fun <T> Segmented(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> 
     }
 }
 
-/** Final per-player times, longest first. */
+/** Final per-player times, longest first. [record] is the host's form for saving the result. */
 @Composable
-fun EndSummary(game: GameState, onDone: () -> Unit, extraAction: (@Composable () -> Unit)? = null) {
+fun EndSummary(
+    game: GameState,
+    onDone: () -> Unit,
+    extraAction: (@Composable () -> Unit)? = null,
+    record: (@Composable () -> Unit)? = null,
+) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
-            Modifier.padding(24.dp),
+            Modifier
+                .safeDrawingPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(24.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -105,6 +116,10 @@ fun EndSummary(game: GameState, onDone: () -> Unit, extraAction: (@Composable ()
                 "Total ${formatTime(game.players.sumOf { it.accumulatedMs })}",
                 color = MaterialTheme.colorScheme.secondary,
             )
+            record?.let {
+                Spacer(Modifier.height(24.dp))
+                it()
+            }
             Spacer(Modifier.height(32.dp))
             extraAction?.invoke()
             Button(onClick = onDone, Modifier.fillMaxWidth()) { Text("Back to home") }

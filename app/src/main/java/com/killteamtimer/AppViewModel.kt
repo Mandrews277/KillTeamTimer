@@ -25,10 +25,13 @@ import com.killteamtimer.session.ClientSession
 import com.killteamtimer.session.HostEndpoint
 import com.killteamtimer.session.HostSession
 import com.killteamtimer.session.LocalGameController
+import com.killteamtimer.stats.GameRecord
+import com.killteamtimer.stats.LeaderboardStore
+import java.io.File
 import kotlinx.coroutines.launch
 import java.util.UUID
 
-enum class Screen { HOME, LOCAL_SETUP, LOCAL_GAME, LOBBY_ENTRY, HOST_LOBBY, JOIN_LOBBY, REMOTE_GAME }
+enum class Screen { HOME, LOCAL_SETUP, LOCAL_GAME, LOBBY_ENTRY, HOST_LOBBY, JOIN_LOBBY, REMOTE_GAME, LEADERBOARD }
 
 enum class LinkType { NEARBY, WIFI }
 
@@ -81,6 +84,34 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         prefs.edit { putString("team", teamId) }
     }
 
+    /** A team picked for [playerId] during this game, without falling back to the remembered one. */
+    fun chosenTeam(playerId: Int): String? = teams[playerId]
+
+    private val leaderboardStore = LeaderboardStore(File(app.filesDir, "leaderboard.json"))
+
+    /** Every result recorded on this phone. */
+    var records by mutableStateOf(leaderboardStore.load())
+        private set
+
+    /**
+     * The game session (local controller or host session) whose result was last saved, so the end
+     * screen can't save it twice. Not the state itself: team choices can still change it after the end.
+     */
+    var recordedSession by mutableStateOf<Any?>(null)
+        private set
+
+    fun recordResult(session: Any, record: GameRecord) {
+        if (recordedSession === session) return
+        records = records + record
+        leaderboardStore.save(records)
+        recordedSession = session
+    }
+
+    fun deleteRecord(id: String) {
+        records = records.filterNot { it.id == id }
+        leaderboardStore.save(records)
+    }
+
     /** Test mode: one phone runs the host and simulated players, switching between them. */
     var testMode by mutableStateOf(false)
         private set
@@ -103,6 +134,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun startLocalGame() {
+        teams.clear()
         val players = localNames.mapIndexed { i, name -> Player(i, name.ifBlank { "Player ${i + 1}" }, i) }
         local = LocalGameController(GameEngine.newGame(players, localConfig), clock)
         screen = Screen.LOCAL_GAME
@@ -145,6 +177,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun enterRemoteGame() {
         commandPoints.clear()
+        teams.clear()
         screen = Screen.REMOTE_GAME
     }
 

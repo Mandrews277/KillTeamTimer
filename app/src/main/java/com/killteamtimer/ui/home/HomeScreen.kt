@@ -20,7 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun HomeScreen(onSinglePhone: () -> Unit, onMultiPhone: () -> Unit, onCoverCheck: () -> Unit) {
+fun HomeScreen(onSinglePhone: () -> Unit, onMultiPhone: () -> Unit, onCoverCheck: () -> Unit, onLeaderboard: () -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
@@ -42,6 +42,10 @@ fun HomeScreen(onSinglePhone: () -> Unit, onMultiPhone: () -> Unit, onCoverCheck
         Spacer(Modifier.height(16.dp))
         OutlinedButton(onClick = onCoverCheck, Modifier.fillMaxWidth().height(56.dp)) {
             Text("Cover & obscuring check")
+        }
+        Spacer(Modifier.height(16.dp))
+        OutlinedButton(onClick = onLeaderboard, Modifier.fillMaxWidth().height(56.dp)) {
+            Text("Leaderboard")
         }
     }
 }

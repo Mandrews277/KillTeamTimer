@@ -28,7 +28,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.killteamtimer.engine.GameState
+import com.killteamtimer.stats.Leaderboard
 import com.killteamtimer.ui.home.HomeScreen
+import com.killteamtimer.ui.leaderboard.LeaderboardScreen
+import com.killteamtimer.ui.leaderboard.RecordResultCard
 import com.killteamtimer.ui.lobby.HostLobbyScreen
 import com.killteamtimer.ui.lobby.JoinLobbyScreen
 import com.killteamtimer.ui.lobby.LobbyEntryScreen
@@ -74,7 +78,13 @@ private fun CurrentScreen(vm: AppViewModel) {
             onSinglePhone = { vm.goTo(Screen.LOCAL_SETUP) },
             onMultiPhone = { vm.goTo(Screen.LOBBY_ENTRY) },
             onCoverCheck = { vm.coverCheckOpen = true },
+            onLeaderboard = { vm.goTo(Screen.LEADERBOARD) },
         )
+
+        Screen.LEADERBOARD -> {
+            BackHandler { vm.goTo(Screen.HOME) }
+            LeaderboardScreen(vm.records, onDelete = vm::deleteRecord, onBack = { vm.goTo(Screen.HOME) })
+        }
 
         Screen.LOCAL_SETUP -> {
             BackHandler { vm.goTo(Screen.HOME) }
@@ -88,7 +98,13 @@ private fun CurrentScreen(vm: AppViewModel) {
         }
 
         Screen.LOCAL_GAME -> vm.local?.let {
-            LocalGameScreen(it, onRematch = vm::startLocalGame, onExit = vm::leave, onCoverCheck = { vm.coverCheckOpen = true })
+            LocalGameScreen(
+                it,
+                onRematch = vm::startLocalGame,
+                onExit = vm::leave,
+                onCoverCheck = { vm.coverCheckOpen = true },
+                record = { game -> RecordResult(vm, it, game) },
+            )
         }
 
         Screen.LOBBY_ENTRY -> {
@@ -154,6 +170,8 @@ private fun RemoteGame(vm: AppViewModel) {
                 onTeamChange = { vm.setTeam(myId, it) },
                 header = header,
                 onCoverCheck = { vm.coverCheckOpen = true },
+                // Simulated test games aren't real results.
+                record = if (vm.testMode) null else { game -> RecordResult(vm, host, game) },
             )
         }
     } else if (client != null) {
@@ -175,6 +193,21 @@ private fun RemoteGame(vm: AppViewModel) {
             onCoverCheck = { vm.coverCheckOpen = true },
         )
     }
+}
+
+/**
+ * Leaderboard form on the host's end screen for the game run by [session]. Each team starts as the
+ * player picked it on their own phone, else as picked on this phone, else the team they used last.
+ */
+@Composable
+private fun RecordResult(vm: AppViewModel, session: Any, game: GameState) {
+    RecordResultCard(
+        game = game,
+        session = session,
+        saved = vm.recordedSession === session,
+        suggestedTeam = { id, name -> game.teams[id] ?: vm.chosenTeam(id) ?: Leaderboard.lastTeamOf(vm.records, name) },
+        onSave = { vm.recordResult(session, it) },
+    )
 }
 
 /** Test mode only: pick which player this phone is acting as. */

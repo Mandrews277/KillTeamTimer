@@ -62,7 +62,13 @@ import com.killteamtimer.ui.theme.playerColor
  * side are rotated 180 degrees.
  */
 @Composable
-fun LocalGameScreen(controller: GameController, onRematch: () -> Unit, onExit: () -> Unit, onCoverCheck: () -> Unit) {
+fun LocalGameScreen(
+    controller: GameController,
+    onRematch: () -> Unit,
+    onExit: () -> Unit,
+    onCoverCheck: () -> Unit,
+    record: (@Composable (GameState) -> Unit)? = null,
+) {
     KeepScreenOn()
     val game by controller.game.collectAsState()
     val state = game ?: return
@@ -71,9 +77,12 @@ fun LocalGameScreen(controller: GameController, onRematch: () -> Unit, onExit: (
     BackHandler { menuOpen = true }
 
     if (state.phase == Phase.ENDED) {
-        EndSummary(state, onDone = onExit, extraAction = {
-            OutlinedButton(onClick = onRematch, Modifier.fillMaxWidth()) { Text("Rematch") }
-        })
+        EndSummary(
+            state,
+            onDone = onExit,
+            extraAction = { OutlinedButton(onClick = onRematch, Modifier.fillMaxWidth()) { Text("Rematch") } },
+            record = record?.let { { it(state) } },
+        )
         return
     }
 

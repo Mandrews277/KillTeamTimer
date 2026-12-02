@@ -114,12 +114,13 @@ private fun RuleSection(title: String, items: List<RuleItem>) {
     }
 }
 
+/** Searchable list of every kill team in the rules data. */
 @Composable
-private fun TeamPicker(data: RulesData, onPick: (String) -> Unit, onDismiss: () -> Unit) {
+fun TeamPicker(data: RulesData, onPick: (String) -> Unit, onDismiss: () -> Unit, title: String = "Your kill team") {
     var query by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Your kill team") },
+        title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(query, { query = it }, label = { Text("Search") }, singleLine = true)
