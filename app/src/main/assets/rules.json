@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-02T17:16:22Z",
+ "generated": "2026-12-07T18:25:04Z",
  "source": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
  "tags": {
   "strategy": "Strategy phase",
@@ -1199,7 +1199,7 @@
   {
    "id": "brood-brothers",
    "name": "Brood Brothers",
-   "updated": "28/10/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "brood-brothers/commander/coordinate",
@@ -1374,7 +1374,6 @@
       "activate",
       "end",
       "incapacitated",
-      "shot",
       "strategy"
      ]
     },
@@ -1900,7 +1899,7 @@
   {
    "id": "celestian-insidiants",
    "name": "Celestian Insidiants",
-   "updated": "28/10/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "celestian-insidiants/insidiant-superior/holy-example",
@@ -2215,7 +2214,7 @@
   {
    "id": "chaos-cult",
    "name": "Chaos Cult",
-   "updated": "28/10/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "chaos-cult/cult-demagogue/incite-slaughter",
@@ -3113,7 +3112,7 @@
   {
    "id": "deathwatch",
    "name": "Deathwatch",
-   "updated": "28/10/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "deathwatch/watch-sergeant/adaptable-armoury",
@@ -3385,7 +3384,7 @@
   {
    "id": "elucidian-starstriders",
    "name": "Elucidian Starstriders",
-   "updated": "29/04/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "elucidian-starstriders/elucia-vhane/digital-lasers",
@@ -4116,7 +4115,7 @@
   {
    "id": "exodite-dragon-masters",
    "name": "Exodite Dragon Masters",
-   "updated": "28/10/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "exodite-dragon-masters/dragon-master-clanblade/scaleshield",
@@ -4235,24 +4234,6 @@
      ]
     },
     {
-     "id": "exodite-dragon-masters/riding-mastery",
-     "kind": "FIREFIGHT_PLOY",
-     "heading": "Riding Mastery",
-     "sub": null,
-     "tags": [
-      "objective"
-     ]
-    },
-    {
-     "id": "exodite-dragon-masters/spirit-stones",
-     "kind": "EQUIPMENT",
-     "heading": "Spirit Stones",
-     "sub": null,
-     "tags": [
-      "incapacitated"
-     ]
-    },
-    {
      "id": "exodite-dragon-masters/wind-swift-precision",
      "kind": "STRATEGY_PLOY",
      "heading": "Wind-swift Precision",
@@ -4320,6 +4301,15 @@
      ]
     },
     {
+     "id": "exodite-dragon-masters/riding-mastery",
+     "kind": "FIREFIGHT_PLOY",
+     "heading": "Riding Mastery",
+     "sub": null,
+     "tags": [
+      "objective"
+     ]
+    },
+    {
      "id": "exodite-dragon-masters/dragonscale-mesh",
      "kind": "EQUIPMENT",
      "heading": "Dragonscale Mesh",
@@ -4346,6 +4336,15 @@
      "sub": null,
      "tags": [
       "shoot"
+     ]
+    },
+    {
+     "id": "exodite-dragon-masters/spirit-stones",
+     "kind": "EQUIPMENT",
+     "heading": "Spirit Stones",
+     "sub": null,
+     "tags": [
+      "incapacitated"
      ]
     }
    ]
@@ -6230,7 +6229,7 @@
   {
    "id": "hernkyn-yaegris",
    "name": "Hernkyn Yaegirs",
-   "updated": "28/10/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "hernkyn-yaegris/yaegir-theyn/veteran-adventurer",
@@ -6512,7 +6511,7 @@
   {
    "id": "hierotek-circle",
    "name": "Hierotek Circle",
-   "updated": "26/08/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "hierotek-circle/chronomancer/interstitial-command",
@@ -7192,7 +7191,7 @@
   {
    "id": "imperial-navy-breachers",
    "name": "Imperial Navy Breachers",
-   "updated": "28/10/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "imperial-navy-breachers/navis-sergeant-at-arms/command-breach",
@@ -7528,7 +7527,7 @@
   {
    "id": "inquisitorial-agents",
    "name": "Inquisitorial Agents",
-   "updated": "28/10/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "inquisitorial-agents/interrogator-agent/inquisitorial-tomes",
@@ -8794,7 +8793,7 @@
   {
    "id": "mandrakes",
    "name": "Mandrakes",
-   "updated": "28/01/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "mandrakes/nightfiend/harrowing-whispers",
@@ -9071,7 +9070,7 @@
   {
    "id": "murderwing",
    "name": "Murderwing",
-   "updated": "26/08/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "murderwing/chaos-lord/path-to-damnation",
@@ -9973,7 +9972,7 @@
   {
    "id": "pathfinders",
    "name": "Pathfinders",
-   "updated": "28/10/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "pathfinders/shas-ui-pathfinder/art-of-war",
@@ -11068,7 +11067,7 @@
   {
    "id": "ratlings",
    "name": "Ratlings",
-   "updated": "28/10/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "ratlings/fixer/munitorum-contacts",
@@ -12041,7 +12040,7 @@
   {
    "id": "scout-squad",
    "name": "Scout Squad",
-   "updated": "29/04/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "scout-squad/scout-sergeant/guidance-and-experience",
@@ -13369,7 +13368,7 @@
   {
    "id": "warpcoven",
    "name": "Warpcoven",
-   "updated": "29/04/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "warpcoven/sorcerer-of-destiny/protected-by-fate",
@@ -13693,7 +13692,7 @@
   {
    "id": "wolf-scouts",
    "name": "Wolf Scouts",
-   "updated": "26/08/2026",
+   "updated": "02/12/2026",
    "items": [
     {
      "id": "wolf-scouts/pack-leader/lupine-guile",
