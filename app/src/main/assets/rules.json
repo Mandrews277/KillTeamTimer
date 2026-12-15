@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T18:25:04Z",
+ "generated": "2026-12-15T00:28:18Z",
  "source": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
  "tags": {
   "strategy": "Strategy phase",
@@ -8517,6 +8517,206 @@
    ]
   },
   {
+   "id": "legion-of-the-damned",
+   "name": "Legion of the Damned",
+   "updated": "09/12/2026",
+   "items": [
+    {
+     "id": "legion-of-the-damned/legionnaire-sergeant/grasp-of-reality",
+     "kind": "OPERATIVE",
+     "heading": "Legionnaire Sergeant",
+     "sub": "Grasp of Reality",
+     "tags": [
+      "counteract"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/legionnaire-sergeant/iron-halo",
+     "kind": "OPERATIVE",
+     "heading": "Legionnaire Sergeant",
+     "sub": "Iron Halo",
+     "tags": [
+      "general"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/legionnaire-ancient/vexilla-mortis",
+     "kind": "OPERATIVE",
+     "heading": "Legionnaire Ancient",
+     "sub": "Vexilla Mortis",
+     "tags": [
+      "activate",
+      "end"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/legionnaire-ancient/icon-bearer",
+     "kind": "OPERATIVE",
+     "heading": "Legionnaire Ancient",
+     "sub": "Icon Bearer",
+     "tags": [
+      "activate"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/legionnaire-incinerator/burning-vanguard",
+     "kind": "OPERATIVE",
+     "heading": "Legionnaire Incinerator",
+     "sub": "Burning Vanguard",
+     "tags": [
+      "general"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/spectral-legionnaire/flaming-vengeance",
+     "kind": "OPERATIVE",
+     "heading": "Spectral Legionnaire",
+     "sub": "Flaming Vengeance",
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/arrive-in-time-of-need",
+     "kind": "FACTION_RULE",
+     "heading": "Arrive In Time Of Need",
+     "sub": null,
+     "tags": [
+      "move",
+      "strategy"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/pyromortis",
+     "kind": "FACTION_RULE",
+     "heading": "Pyromortis",
+     "sub": null,
+     "tags": [
+      "general"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/damnation-bolts",
+     "kind": "STRATEGY_PLOY",
+     "heading": "Damnation Bolts",
+     "sub": null,
+     "tags": [
+      "activate",
+      "shoot",
+      "strategy"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/burning-malice",
+     "kind": "STRATEGY_PLOY",
+     "heading": "Burning Malice",
+     "sub": null,
+     "tags": [
+      "end",
+      "fight",
+      "shoot",
+      "strategy"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/undying-revenants",
+     "kind": "STRATEGY_PLOY",
+     "heading": "Undying Revenants",
+     "sub": null,
+     "tags": [
+      "strategy"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/supernatural-might",
+     "kind": "STRATEGY_PLOY",
+     "heading": "Supernatural Might",
+     "sub": null,
+     "tags": [
+      "fight",
+      "retaliate",
+      "strategy"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/strike-fear",
+     "kind": "FIREFIGHT_PLOY",
+     "heading": "Strike Fear",
+     "sub": null,
+     "tags": [
+      "activate",
+      "incapacitated"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/eternal-martyrs",
+     "kind": "FIREFIGHT_PLOY",
+     "heading": "Eternal Martyrs",
+     "sub": null,
+     "tags": [
+      "general"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/spectral-forms",
+     "kind": "FIREFIGHT_PLOY",
+     "heading": "Spectral Forms",
+     "sub": null,
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/the-emperor-s-wrath",
+     "kind": "FIREFIGHT_PLOY",
+     "heading": "The Emperor's Wrath",
+     "sub": null,
+     "tags": [
+      "fight",
+      "retaliate"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/gheist-shells",
+     "kind": "EQUIPMENT",
+     "heading": "Gheist Shells",
+     "sub": null,
+     "tags": [
+      "shoot"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/imperial-tarot-scryer",
+     "kind": "EQUIPMENT",
+     "heading": "Imperial Tarot Scryer",
+     "sub": null,
+     "tags": [
+      "strategy"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/seals-of-execration",
+     "kind": "EQUIPMENT",
+     "heading": "Seals Of Execration",
+     "sub": null,
+     "tags": [
+      "fight",
+      "retaliate",
+      "shoot"
+     ]
+    },
+    {
+     "id": "legion-of-the-damned/ghostly-flames",
+     "kind": "EQUIPMENT",
+     "heading": "Ghostly Flames",
+     "sub": null,
+     "tags": [
+      "charge"
+     ]
+    }
+   ]
+  },
+  {
    "id": "legionaries",
    "name": "Legionaries",
    "updated": "28/10/2026",
@@ -9636,6 +9836,348 @@
      "sub": null,
      "tags": [
       "activate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nobz-mob",
+   "name": "Nobz Mob",
+   "updated": "09/12/2026",
+   "items": [
+    {
+     "id": "nobz-mob/killa-boss/stop-mukkin-about",
+     "kind": "OPERATIVE",
+     "heading": "Killa Boss",
+     "sub": "Stop Mukkin' About!",
+     "tags": [
+      "strategy"
+     ]
+    },
+    {
+     "id": "nobz-mob/killa-boss/green-menace",
+     "kind": "OPERATIVE",
+     "heading": "Killa Boss",
+     "sub": "Green Menace",
+     "tags": [
+      "fight",
+      "shoot"
+     ]
+    },
+    {
+     "id": "nobz-mob/boss-nob/kustom",
+     "kind": "OPERATIVE",
+     "heading": "Boss Nob",
+     "sub": "Kustom",
+     "tags": [
+      "general"
+     ]
+    },
+    {
+     "id": "nobz-mob/dakka-boss/salvo",
+     "kind": "OPERATIVE",
+     "heading": "Dakka Boss",
+     "sub": "Salvo",
+     "tags": [
+      "general"
+     ]
+    },
+    {
+     "id": "nobz-mob/dakka-boss/spray",
+     "kind": "OPERATIVE",
+     "heading": "Dakka Boss",
+     "sub": "Spray",
+     "tags": [
+      "general"
+     ]
+    },
+    {
+     "id": "nobz-mob/hacka-boss/armoured-up",
+     "kind": "OPERATIVE",
+     "heading": "Hacka Boss",
+     "sub": "Armoured Up",
+     "tags": [
+      "fight",
+      "retaliate",
+      "shot"
+     ]
+    },
+    {
+     "id": "nobz-mob/hacka-boss/hack",
+     "kind": "OPERATIVE",
+     "heading": "Hacka Boss",
+     "sub": "Hack",
+     "tags": [
+      "action",
+      "fight"
+     ]
+    },
+    {
+     "id": "nobz-mob/klaw-boss/squeeze",
+     "kind": "OPERATIVE",
+     "heading": "Klaw Boss",
+     "sub": "Squeeze",
+     "tags": [
+      "incapacitated"
+     ]
+    },
+    {
+     "id": "nobz-mob/klaw-boss/grab-em",
+     "kind": "OPERATIVE",
+     "heading": "Klaw Boss",
+     "sub": "Grab 'Em",
+     "tags": [
+      "counteract",
+      "move"
+     ]
+    },
+    {
+     "id": "nobz-mob/klaw-boss/klaw-hands",
+     "kind": "OPERATIVE",
+     "heading": "Klaw Boss",
+     "sub": "Klaw Hands",
+     "tags": [
+      "charge",
+      "move"
+     ]
+    },
+    {
+     "id": "nobz-mob/klobber-boss/ard-git",
+     "kind": "OPERATIVE",
+     "heading": "Klobber Boss",
+     "sub": "'Ard Git",
+     "tags": [
+      "fight",
+      "retaliate"
+     ]
+    },
+    {
+     "id": "nobz-mob/klobber-boss/klobber",
+     "kind": "OPERATIVE",
+     "heading": "Klobber Boss",
+     "sub": "Klobber",
+     "tags": [
+      "action",
+      "activate",
+      "charge",
+      "fight",
+      "move"
+     ]
+    },
+    {
+     "id": "nobz-mob/skorcha-boss/burn",
+     "kind": "OPERATIVE",
+     "heading": "Skorcha Boss",
+     "sub": "Burn",
+     "tags": [
+      "shoot",
+      "shot"
+     ]
+    },
+    {
+     "id": "nobz-mob/skorcha-boss/kaboom",
+     "kind": "OPERATIVE",
+     "heading": "Skorcha Boss",
+     "sub": "Kaboom!",
+     "tags": [
+      "incapacitated",
+      "shoot",
+      "shot"
+     ]
+    },
+    {
+     "id": "nobz-mob/bomb-grot/explody-sticks",
+     "kind": "OPERATIVE",
+     "heading": "Bomb Grot",
+     "sub": "Explody Sticks",
+     "tags": [
+      "shoot"
+     ]
+    },
+    {
+     "id": "nobz-mob/bomb-grot/boom",
+     "kind": "OPERATIVE",
+     "heading": "Bomb Grot",
+     "sub": "Boom!",
+     "tags": [
+      "incapacitated",
+      "shoot",
+      "shot"
+     ]
+    },
+    {
+     "id": "nobz-mob/knife-grot/sneaky",
+     "kind": "OPERATIVE",
+     "heading": "Knife Grot",
+     "sub": "Sneaky",
+     "tags": [
+      "charge",
+      "move"
+     ]
+    },
+    {
+     "id": "nobz-mob/knife-grot/devious-fighter",
+     "kind": "OPERATIVE",
+     "heading": "Knife Grot",
+     "sub": "Devious Fighter",
+     "tags": [
+      "fight",
+      "move",
+      "retaliate"
+     ]
+    },
+    {
+     "id": "nobz-mob/gun-grot/oi-dat-s-mine",
+     "kind": "OPERATIVE",
+     "heading": "Gun Grot",
+     "sub": "Oi! Dat's Mine!",
+     "tags": [
+      "shoot"
+     ]
+    },
+    {
+     "id": "nobz-mob/gun-grot/let-me-try-dat-one",
+     "kind": "OPERATIVE",
+     "heading": "Gun Grot",
+     "sub": "Let Me Try Dat One!",
+     "tags": [
+      "shoot"
+     ]
+    },
+    {
+     "id": "nobz-mob/might-makes-right",
+     "kind": "FACTION_RULE",
+     "heading": "Might Makes Right",
+     "sub": null,
+     "tags": [
+      "fight",
+      "shot"
+     ]
+    },
+    {
+     "id": "nobz-mob/ammo-runt",
+     "kind": "FACTION_RULE",
+     "heading": "Ammo Runt",
+     "sub": null,
+     "tags": [
+      "shoot",
+      "shot"
+     ]
+    },
+    {
+     "id": "nobz-mob/dakka-dakka-dakka",
+     "kind": "STRATEGY_PLOY",
+     "heading": "Dakka! Dakka! Dakka!",
+     "sub": null,
+     "tags": [
+      "shoot",
+      "strategy"
+     ]
+    },
+    {
+     "id": "nobz-mob/waaagh",
+     "kind": "STRATEGY_PLOY",
+     "heading": "Waaagh!",
+     "sub": null,
+     "tags": [
+      "fight",
+      "retaliate",
+      "strategy"
+     ]
+    },
+    {
+     "id": "nobz-mob/get-stuck-in",
+     "kind": "STRATEGY_PLOY",
+     "heading": "Get Stuck In",
+     "sub": null,
+     "tags": [
+      "strategy"
+     ]
+    },
+    {
+     "id": "nobz-mob/orks-is-never-beaten",
+     "kind": "STRATEGY_PLOY",
+     "heading": "Orks Is Never Beaten",
+     "sub": null,
+     "tags": [
+      "shot",
+      "strategy"
+     ]
+    },
+    {
+     "id": "nobz-mob/up-for-a-scrap",
+     "kind": "FIREFIGHT_PLOY",
+     "heading": "Up For A Scrap",
+     "sub": null,
+     "tags": [
+      "shoot"
+     ]
+    },
+    {
+     "id": "nobz-mob/lucky-grot",
+     "kind": "FIREFIGHT_PLOY",
+     "heading": "Lucky Grot",
+     "sub": null,
+     "tags": [
+      "shot"
+     ]
+    },
+    {
+     "id": "nobz-mob/duff-up",
+     "kind": "FIREFIGHT_PLOY",
+     "heading": "Duff Up",
+     "sub": null,
+     "tags": [
+      "fight",
+      "retaliate"
+     ]
+    },
+    {
+     "id": "nobz-mob/ere-we-go",
+     "kind": "FIREFIGHT_PLOY",
+     "heading": "'Ere We Go!",
+     "sub": null,
+     "tags": [
+      "charge",
+      "fight",
+      "incapacitated"
+     ]
+    },
+    {
+     "id": "nobz-mob/bosspoles",
+     "kind": "EQUIPMENT",
+     "heading": "Bosspoles",
+     "sub": null,
+     "tags": [
+      "activate"
+     ]
+    },
+    {
+     "id": "nobz-mob/skav-squig",
+     "kind": "EQUIPMENT",
+     "heading": "Skav Squig",
+     "sub": null,
+     "tags": [
+      "activate"
+     ]
+    },
+    {
+     "id": "nobz-mob/mek-speshul",
+     "kind": "EQUIPMENT",
+     "heading": "Mek Speshul",
+     "sub": null,
+     "tags": [
+      "shoot"
+     ]
+    },
+    {
+     "id": "nobz-mob/eavy-armour",
+     "kind": "EQUIPMENT",
+     "heading": "'Eavy Armour",
+     "sub": null,
+     "tags": [
+      "move",
+      "shot"
      ]
     }
    ]
